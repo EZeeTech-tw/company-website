@@ -1,0 +1,80 @@
+[
+  {
+    "id": "business-development-specialist",
+    "title": {
+      "en": "Business Development Specialist",
+      "zh": "BD 專員"
+    },
+    "area": {
+      "en": "Business development",
+      "zh": "商務開發"
+    },
+    "summary": {
+      "en": "Help connect engineering needs with Composita services and the development of Composita OS.",
+      "zh": "協助連結客戶工程需求、Composita 工程服務與 Composita OS 的發展方向。"
+    },
+    "focus": {
+      "en": [
+        "Understand prospective customers and their engineering needs.",
+        "Support technical discussions, proposals and collaboration follow-up.",
+        "Coordinate project scope and handoffs with the engineering team."
+      ],
+      "zh": [
+        "了解潛在客戶及其工程需求。",
+        "協助技術討論、合作提案與後續追蹤。",
+        "與工程團隊協調專案範圍及交付資訊。"
+      ]
+    },
+    "experience": {
+      "en": [
+        "Communicating technical products or engineering services.",
+        "Organizing customer conversations and following through on commitments.",
+        "Working across business and technical teams."
+      ],
+      "zh": [
+        "技術產品或工程服務的溝通經驗。",
+        "整理客戶討論內容並持續追蹤的能力。",
+        "跨商務與技術團隊協作的經驗。"
+      ]
+    }
+  },
+  {
+    "id": "mechanical-engineer",
+    "title": {
+      "en": "Mechanical Engineer",
+      "zh": "機械工程師"
+    },
+    "area": {
+      "en": "Mechanical & composite engineering",
+      "zh": "機械與複材工程"
+    },
+    "summary": {
+      "en": "Work on lightweight structures, engineering models and the connection between design, analysis and manufacturing.",
+      "zh": "參與輕量化結構、工程模型，以及設計、分析與製造之間的銜接。"
+    },
+    "focus": {
+      "en": [
+        "Develop and review mechanical geometry and structural concepts.",
+        "Support load-case definition, structural analysis and design comparison.",
+        "Work with the team on material, layup and manufacturing considerations."
+      ],
+      "zh": [
+        "建立與檢閱機械幾何及結構方案。",
+        "協助定義載荷工況、結構分析與方案比較。",
+        "與團隊討論材料、鋪層及製造考量。"
+      ]
+    },
+    "experience": {
+      "en": [
+        "CAD modeling and communicating design intent.",
+        "Structural mechanics, FEA and checking model assumptions.",
+        "Composite materials, prototyping or manufacturing coordination."
+      ],
+      "zh": [
+        "CAD 建模與設計意圖溝通。",
+        "結構力學、FEA 與模型假設查核。",
+        "複合材料、原型開發或製造協調經驗。"
+      ]
+    }
+  }
+]

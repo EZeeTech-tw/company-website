@@ -10,7 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: frequency, priority,
   }));
   return [
-    ...['/','/solutions/composita','/about','/technology','/news','/contact','/insights','/services','/waitlist'].flatMap(path => entries(path, 'monthly', path === '/' ? 1 : 0.8)),
+    ...['/','/solutions/composita','/about','/technology','/news','/contact','/insights','/services','/waitlist','/careers'].flatMap(path => entries(path, 'monthly', path === '/' ? 1 : 0.8)),
     ...insights.flatMap(article => entries(`/insights/${article.slug}`, 'monthly', 0.7)),
     ...getNewsList().flatMap(post => entries(`/news/${post.slug}`, 'yearly', 0.6)),
   ];

@@ -28,7 +28,7 @@ const nextConfig = {
   async rewrites() {
     return {beforeFiles: [], afterFiles: [
       {source: '/', destination: '/en'},
-      ...['about','contact','technology','news','insights','services','waitlist'].map(route => ({source:`/${route}`,destination:`/en/${route}`})),
+      ...['about','contact','technology','news','insights','services','waitlist','careers'].map(route => ({source:`/${route}`,destination:`/en/${route}`})),
       {source:'/insights/:slug',destination:'/en/insights/:slug'},
       {source:'/news/:slug',destination:'/en/news/:slug'},
       {source:'/solutions/:slug',destination:'/en/solutions/:slug'},

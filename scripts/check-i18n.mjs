@@ -26,7 +26,7 @@ if(process.env.TEST_BASE_URL) {
     assert.equal(entry.status,200,'English homepage must not redirect or depend on cookies');
     assert.ok((await entry.text()).includes('lang="en"'));
   }
-  for(const prefix of ['', '/zh'])for(const route of ['', '/about','/solutions/composita','/technology','/news','/contact','/services']) {
+  for(const prefix of ['', '/zh'])for(const route of ['', '/about','/solutions/composita','/technology','/news','/contact','/services','/careers']) {
     const url=prefix+route||'/';
     const response=await fetch(base+url,{headers:{Cookie:'site-language=zh'}});
     assert.equal(response.status,200,url);
