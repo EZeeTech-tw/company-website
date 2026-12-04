@@ -16,6 +16,7 @@ export function LanguageSwitcher() {
     setPending(true);
     // Reload the document so the root html language, provider and shared navigation
     // all switch together; Next otherwise retains the root layout during navigation.
+    // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- Reload the document to update the root html language and locale provider.
     window.location.assign(`${getPathname({href:pathname,locale:next})}${window.location.search}${window.location.hash}`);
   }
   return <div className="language-switcher" role="group" aria-label={locale === 'en' ? 'Language' : '語言'} aria-busy={pending}>
