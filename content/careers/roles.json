@@ -1,5 +1,122 @@
 [
   {
+    "id": "engineering-software-engineer",
+    "title": {
+      "en": "Engineering Software Engineer",
+      "zh": "工程軟體工程師"
+    },
+    "area": {
+      "en": "Engineering software & automation",
+      "zh": "工程軟體與自動化"
+    },
+    "summary": {
+      "en": "Turn engineering steps into reliable, traceable software workflows for Composita OS.",
+      "zh": "將工程步驟轉化為 Composita OS 中可靠、可追蹤的軟體流程。"
+    },
+    "focus": {
+      "en": [
+        "Connect CAD, material and layup data with analysis tools through Python and APIs.",
+        "Build workflow execution, input validation, error handling and revision tracking.",
+        "Develop repeatable tests with engineers and turn agent tool calls into reviewable actions."
+      ],
+      "zh": [
+        "透過 Python 與 API，串接 CAD、材料、鋪層資料及分析工具。",
+        "建立流程執行、輸入檢查、錯誤處理與版本追蹤。",
+        "與工程師建立可重複測試，讓 Agent 工具調用成為可檢閱的操作。"
+      ]
+    },
+    "experience": {
+      "en": [
+        "Python, API integration and maintainable software design.",
+        "Automated testing, structured data and debugging multi-step workflows.",
+        "CAD or CAE automation, solver interfaces or engineering software integration."
+      ],
+      "zh": [
+        "Python、API 整合與可維護的軟體設計。",
+        "自動化測試、結構化資料與多步驟流程除錯。",
+        "CAD／CAE 自動化、求解器介面或工程軟體整合經驗。"
+      ]
+    }
+  },
+  {
+    "id": "composites-cae-engineer",
+    "title": {
+      "en": "Composites / CAE Engineer",
+      "zh": "複合材料／CAE 工程師"
+    },
+    "area": {
+      "en": "Composite analysis & verification",
+      "zh": "複材分析與驗證"
+    },
+    "summary": {
+      "en": "Build and review composite analysis methods, model assumptions and engineering evidence.",
+      "zh": "建立並檢閱複材分析方法、模型假設與工程依據。"
+    },
+    "focus": {
+      "en": [
+        "Define material directions, layups, loads, boundary conditions and suitable model idealizations.",
+        "Review mesh sensitivity, equilibrium and applicable failure assessments.",
+        "Create reference problems and document methods, limitations and comparisons with test evidence when available."
+      ],
+      "zh": [
+        "定義材料方向、鋪層、載荷、邊界條件與合適的模型簡化。",
+        "檢閱網格敏感度、平衡檢查與適用的失效評估。",
+        "建立參考問題，記錄分析方法、限制，並在有測試資料時進行比對。"
+      ]
+    },
+    "experience": {
+      "en": [
+        "Composite mechanics, laminate theory and finite element analysis.",
+        "Interpreting solver results and distinguishing numerical verification from physical validation.",
+        "Technical reporting and explaining assumptions to design and software teams."
+      ],
+      "zh": [
+        "複材力學、層合板理論與有限元素分析。",
+        "求解結果判讀，並能區分數值查核與實體驗證。",
+        "技術報告撰寫，以及向設計與軟體團隊說明假設的能力。"
+      ]
+    }
+  },
+  {
+    "id": "mechanical-engineer",
+    "title": {
+      "en": "Mechanical Engineer",
+      "zh": "機械工程師"
+    },
+    "area": {
+      "en": "Mechanical design & prototyping",
+      "zh": "機械設計與原型開發"
+    },
+    "summary": {
+      "en": "Work on lightweight structures, engineering models and the connection between design, analysis and manufacturing.",
+      "zh": "參與輕量化結構、工程模型，以及設計、分析與製造之間的銜接。"
+    },
+    "focus": {
+      "en": [
+        "Develop CAD geometry, interfaces and structural concepts.",
+        "Prepare drawings and coordinate prototype manufacturing.",
+        "Work with analysis engineers to translate findings into design revisions."
+      ],
+      "zh": [
+        "建立 CAD 幾何、裝配介面與結構方案。",
+        "整理工程圖面，協調原型製造。",
+        "與分析工程師合作，將分析發現轉化為設計修改。"
+      ]
+    },
+    "experience": {
+      "en": [
+        "CAD modeling, drawings and communicating design intent.",
+        "Structural mechanics, tolerances and assembly considerations.",
+        "Prototyping, composite manufacturing or coordination with suppliers."
+      ],
+      "zh": [
+        "CAD 建模、工程圖與設計意圖溝通。",
+        "結構力學、公差與裝配考量。",
+        "原型開發、複材製造或供應商協調經驗。"
+      ]
+    }
+  },
+  {
     "id": "business-development-specialist",
     "title": {
       "en": "Business Development Specialist",
@@ -39,41 +156,41 @@
     }
   },
   {
-    "id": "mechanical-engineer",
+    "id": "product-designer",
     "title": {
-      "en": "Mechanical Engineer",
-      "zh": "機械工程師"
+      "en": "Product Designer (UI/UX)",
+      "zh": "產品設計師（UI/UX）"
     },
     "area": {
-      "en": "Mechanical & composite engineering",
-      "zh": "機械與複材工程"
+      "en": "Product design & engineering experience",
+      "zh": "產品設計與工程使用體驗"
     },
     "summary": {
-      "en": "Work on lightweight structures, engineering models and the connection between design, analysis and manufacturing.",
-      "zh": "參與輕量化結構、工程模型，以及設計、分析與製造之間的銜接。"
+      "en": "Make complex composite workflows easier to understand, follow and review.",
+      "zh": "讓複雜的複材流程更容易理解、追蹤與檢閱。"
     },
     "focus": {
       "en": [
-        "Develop and review mechanical geometry and structural concepts.",
-        "Support load-case definition, structural analysis and design comparison.",
-        "Work with the team on material, layup and manufacturing considerations."
+        "Map engineering tasks and prototype the journeys from input preparation to result review.",
+        "Design clear progress, error, recovery and approval states for automated workflows.",
+        "Test prototypes with engineering users and maintain accessible, consistent interface patterns."
       ],
       "zh": [
-        "建立與檢閱機械幾何及結構方案。",
-        "協助定義載荷工況、結構分析與方案比較。",
-        "與團隊討論材料、鋪層及製造考量。"
+        "梳理工程任務，製作從輸入準備到結果檢閱的流程原型。",
+        "設計自動化流程的進度、錯誤、復原與核准狀態。",
+        "與工程使用者測試原型，維護易用、一致且符合無障礙需求的介面模式。"
       ]
     },
     "experience": {
       "en": [
-        "CAD modeling and communicating design intent.",
-        "Structural mechanics, FEA and checking model assumptions.",
-        "Composite materials, prototyping or manufacturing coordination."
+        "Interaction design, prototyping and clear information architecture.",
+        "Research or usability testing for technical, B2B or complex software.",
+        "Collaboration with developers and a portfolio that explains design decisions."
       ],
       "zh": [
-        "CAD 建模與設計意圖溝通。",
-        "結構力學、FEA 與模型假設查核。",
-        "複合材料、原型開發或製造協調經驗。"
+        "互動設計、原型製作與清楚的資訊架構。",
+        "技術型、B2B 或複雜軟體的研究與易用性測試經驗。",
+        "與開發者合作，以及能說明設計決策的作品集。"
       ]
     }
   }

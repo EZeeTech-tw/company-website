@@ -6,7 +6,7 @@ import roles from '../../../../content/careers/roles.json';
 
 export async function generateMetadata({params}:{params:Promise<{locale:string}>}) {
  const {locale}=await params;setRequestLocale(locale);
- return pageMetadata(locale==='en'?'Careers at EZeeTech':'加入 EZeeTech｜職涯機會',locale==='en'?'Explore business development and mechanical engineering opportunities at EZeeTech, the team behind Composita and Composita OS.':'探索 EZeeTech 的商務開發與機械工程職缺，一起參與 Composita 工程服務與 Composita OS 的發展。','/careers');
+ return pageMetadata(locale==='en'?'Careers at EZeeTech':'加入 EZeeTech｜職涯機會',locale==='en'?'Explore engineering software, composites / CAE, mechanical engineering, business development and product design opportunities at EZeeTech.':'探索 EZeeTech 的工程軟體、複材／CAE、機械工程、商務開發與產品設計職缺。','/careers');
 }
 export default async function CareersPage({params}:{params:Promise<{locale:string}>}) {
  const {locale}=await params;setRequestLocale(locale);const l=locale==='en'?'en':'zh';const en=l==='en';
