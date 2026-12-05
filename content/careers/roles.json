@@ -120,41 +120,45 @@
     "team": "engineering"
   },
   {
-    "id": "business-development-specialist",
+    "id": "senior-business-development",
     "title": {
-      "en": "Business Development Specialist",
-      "zh": "BD 專員"
+      "en": "Senior Business Development",
+      "zh": "資深商務開發"
     },
     "area": {
       "en": "Business development",
       "zh": "商務開發"
     },
     "summary": {
-      "en": "Help connect engineering needs with Composita services and the development of Composita OS.",
-      "zh": "協助連結客戶工程需求、Composita 工程服務與 Composita OS 的發展方向。"
+      "en": "Own hands-on business development for Composita engineering services and Composita OS, with an opportunity to grow into business development leadership.",
+      "zh": "親自推進 Composita 工程服務與 Composita OS 的商務開發，並有機會逐步承擔商務主管職責。"
     },
     "focus": {
       "en": [
-        "Understand prospective customers and their engineering needs.",
-        "Support technical discussions, proposals and collaboration follow-up.",
-        "Coordinate project scope and handoffs with the engineering team."
+        "Work with the founders to define target customers, market priorities and partnership opportunities.",
+        "Personally drive customer discovery, proposals, pricing discussions, negotiation and deal closure with the engineering team.",
+        "Build and manage the sales pipeline, track commercial progress and bring customer feedback into product decisions.",
+        "Develop early-user and pilot partnerships for Composita OS."
       ],
       "zh": [
-        "了解潛在客戶及其工程需求。",
-        "協助技術討論、合作提案與後續追蹤。",
-        "與工程團隊協調專案範圍及交付資訊。"
+        "與創辦團隊共同制定目標客群、市場優先順序與合作方向。",
+        "親自推進需求訪談、提案、報價討論、談判與成交，並與工程團隊協調。",
+        "建立與管理客戶管線、追蹤商務進展，將市場回饋帶回產品決策。",
+        "為 Composita OS 開發早期使用者與試用合作夥伴。"
       ]
     },
     "experience": {
       "en": [
-        "Communicating technical products or engineering services.",
-        "Organizing customer conversations and following through on commitments.",
-        "Working across business and technical teams."
+        "Hands-on B2B business development and experience moving opportunities toward signed agreements.",
+        "Ability to understand engineering needs and shape clear commercial proposals with technical teams.",
+        "Ownership of customer relationships, pipeline planning and commercial follow-through.",
+        "Experience with engineering services, technical products or early-stage software businesses."
       ],
       "zh": [
-        "技術產品或工程服務的溝通經驗。",
-        "整理客戶討論內容並持續追蹤的能力。",
-        "跨商務與技術團隊協作的經驗。"
+        "具備 B2B 商務開發實務，能推進合作機會至簽約。",
+        "理解工程需求，並與技術團隊整理清楚商務提案的能力。",
+        "能主動承擔客戶關係、管線規劃與商務追蹤。",
+        "工程服務、技術產品或早期軟體事業的相關經驗。"
       ]
     },
     "team": "business"

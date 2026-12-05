@@ -40,6 +40,7 @@ const nextConfig = {
       ...['','/zh','/en'].flatMap(prefix => {
         const target = prefix === '/zh' ? '/zh' : '';
         return [
+          {source:prefix+'/careers/business-development-specialist',destination:target+'/careers/senior-business-development',statusCode:301},
           ...['/solutions','/solutions/ssers','/solutions/compositera','/product'].map(route => ({source:prefix+route,destination:target+'/solutions/composita',statusCode:301})),
           ...['ssers','compositera'].map(type=>({source:prefix+'/contact',has:[{type:'query',key:'type',value:type}],destination:target+`/contact?type=${type==='ssers'?'other':'composita'}`,statusCode:301})),
         ];
