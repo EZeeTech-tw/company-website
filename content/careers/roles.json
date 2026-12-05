@@ -164,6 +164,50 @@
     "team": "business"
   },
   {
+    "id": "bd-specialist",
+    "title": {
+      "en": "Business Development Specialist",
+      "zh": "商務開發專員"
+    },
+    "area": {
+      "en": "Customer development & sales support",
+      "zh": "客戶開發與商務推進"
+    },
+    "summary": {
+      "en": "Identify potential customers, organize engineering needs and keep commercial opportunities moving for Composita services and Composita OS.",
+      "zh": "為 Composita 工程服務與 Composita OS 開發潛在客戶、整理工程需求，並持續跟進合作機會。"
+    },
+    "focus": {
+      "en": [
+        "Research target companies and identify relevant contacts in lightweight structures, robotics and composite engineering.",
+        "Reach out to potential customers, arrange discovery meetings and document needs with the engineering team.",
+        "Support proposals and follow-ups, maintain clear customer records and coordinate next steps.",
+        "Collect early-user feedback for Composita OS and support industry events and partnership outreach."
+      ],
+      "zh": [
+        "研究輕量化結構、機器人與複材工程相關客群，尋找合適的企業與聯絡窗口。",
+        "主動接觸潛在客戶、安排需求訪談，與工程團隊共同記錄需求。",
+        "協助提案與後續追蹤，維護清楚的客戶紀錄並協調下一步。",
+        "蒐集 Composita OS 早期使用者回饋，支援產業活動與合作開發。"
+      ]
+    },
+    "experience": {
+      "en": [
+        "Clear communication, customer research and organized follow-through.",
+        "Ability to learn technical concepts and turn conversations into actionable notes.",
+        "Experience in B2B outreach, customer-facing work or project coordination.",
+        "Comfort working with engineers and communicating in English and Chinese."
+      ],
+      "zh": [
+        "具備清楚溝通、客戶研究與有條理追蹤的能力。",
+        "願意學習技術概念，能將訪談內容整理成可執行的事項。",
+        "具備 B2B 客戶開發、客戶溝通或專案協調相關經驗。",
+        "能與工程師合作，並以中英文進行溝通。"
+      ]
+    },
+    "team": "business"
+  },
+  {
     "id": "product-designer",
     "title": {
       "en": "Product Designer (UI/UX)",
