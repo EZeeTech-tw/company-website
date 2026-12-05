@@ -29,6 +29,7 @@ const nextConfig = {
     return {beforeFiles: [], afterFiles: [
       {source: '/', destination: '/en'},
       ...['about','contact','technology','news','insights','services','waitlist','careers'].map(route => ({source:`/${route}`,destination:`/en/${route}`})),
+      {source:'/careers/:slug',destination:'/en/careers/:slug'},
       {source:'/insights/:slug',destination:'/en/insights/:slug'},
       {source:'/news/:slug',destination:'/en/news/:slug'},
       {source:'/solutions/:slug',destination:'/en/solutions/:slug'},
