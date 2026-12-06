@@ -120,6 +120,54 @@
     "team": "engineering"
   },
   {
+    "id": "chief-business-officer",
+    "title": {
+      "en": "Chief Business Officer (CBO)",
+      "zh": "商務長（CBO）"
+    },
+    "area": {
+      "en": "Commercial strategy & international business",
+      "zh": "商務策略與國際業務"
+    },
+    "summary": {
+      "en": "Lead commercial strategy, revenue development and strategic partnerships for Composita engineering services and Composita OS, working directly with the founders.",
+      "zh": "與創辦團隊直接合作，主導 Composita 工程服務與 Composita OS 的商務策略、營收開發與策略合作。"
+    },
+    "focus": {
+      "en": [
+        "Define market priorities, customer segments and go-to-market plans with the founders.",
+        "Own commercial goals, pricing strategy and pipeline reviews, and personally lead key proposals, negotiations and deal closure.",
+        "Build international customer and partner relationships, leading business meetings and presentations in English.",
+        "Develop and guide the BD team, with clear responsibilities, customer handoffs and commercial reporting.",
+        "Work with engineering and product teams to align customer commitments, delivery scope and product development."
+      ],
+      "zh": [
+        "與創辦團隊制定市場優先順序、目標客群與市場進入計畫。",
+        "負責商務目標、定價策略與商機管線檢視，親自主導重要提案、談判與成交。",
+        "建立國際客戶與合作夥伴關係，以英文主導商務會議與簡報。",
+        "建立並帶領 BD 團隊，明確規劃分工、客戶交接與商務進度回報。",
+        "與工程及產品團隊協作，對齊客戶承諾、交付範圍與產品開發。"
+      ]
+    },
+    "experience": {
+      "en": [
+        "A track record of owning B2B commercial outcomes, from market development and proposals to negotiation and signed agreements.",
+        "Experience developing commercial strategy and leading teams or cross-functional business initiatives.",
+        "Professional working proficiency in English is required: independently lead customer meetings, deliver presentations, write proposals and negotiate commercial terms.",
+        "Ability to communicate with the local team and customers in Mandarin Chinese; additional foreign languages are a plus.",
+        "Ability to translate engineering services or technical products into clear customer value and viable commercial agreements."
+      ],
+      "zh": [
+        "具備承擔 B2B 商務成果的實績，涵蓋市場開發、提案、談判與簽約。",
+        "具備商務策略規劃，以及帶領團隊或跨部門商務專案的經驗。",
+        "英文商務工作能力為必要條件：能獨立主持客戶會議、進行簡報、撰寫提案並協商商務條件。",
+        "能以中文與在地團隊及客戶溝通；具備其他外語能力者加分。",
+        "能將工程服務或技術產品轉化為清楚的客戶價值與可執行的商務合作。"
+      ]
+    },
+    "team": "business"
+  },
+  {
     "id": "senior-business-development",
     "title": {
       "en": "Senior Business Development",
