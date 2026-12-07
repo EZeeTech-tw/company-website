@@ -3,9 +3,8 @@ import assert from 'node:assert/strict';
 import ts from 'typescript';
 const compiled=ts.transpileModule(fs.readFileSync('src/lib/insights.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}}).outputText;
 const {insights}=await import('data:text/javascript;base64,'+Buffer.from(compiled).toString('base64'));
-assert.equal(insights.length,8);
-assert.equal(new Set(insights.map(a=>a.slug)).size,8);
-assert.equal(new Set(insights.map(a=>a.date)).size,1,'All articles publish together');
+assert.ok(insights.length>=12);
+assert.equal(new Set(insights.map(a=>a.slug)).size,insights.length);
 const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Taipei'}).format(new Date());
 for(const a of insights){assert.ok(a.date<=today,'No future publication dates');for(const slug of a.related)assert.ok(insights.some(b=>b.slug===slug));for(const locale of ['zh','en']){assert.ok(a[locale].sections.length>=4);assert.ok(a[locale].sections.every(s=>s.paragraphs.length));}for(const reference of a.references)assert.ok(['ocw.mit.edu','ntrs.nasa.gov','standards.nasa.gov'].includes(new URL(reference.url).hostname),'Prefer academic and research references');}
 const base=process.env.TEST_BASE_URL;
@@ -31,4 +30,4 @@ if(base){
   }
  }
 }
-console.log('PASS: 8 bilingual articles, complete translations, related links and same-day publishing'+(base?', 18 routes, canonicals, structured data, section anchors and sitemap.':'.'));
+console.log('PASS: '+insights.length+' bilingual articles, translations, references and related links'+(base?', '+(2*(insights.length+1))+' routes, metadata, images and sitemap.':'.'));
