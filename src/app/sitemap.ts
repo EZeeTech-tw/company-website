@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { getNewsList } from '@/lib/news';
 import { siteUrl } from '@/lib/site';
+import { engineeringServices } from '@/lib/engineering-services';
 import { insights } from '@/lib/insights';
 import { careerRoles } from '@/lib/careers';
 import { localePath } from '@/lib/locale-path';
@@ -12,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
   return [
     ...['/','/solutions/composita','/about','/technology','/news','/contact','/insights','/services','/waitlist','/careers'].flatMap(path => entries(path, 'monthly', path === '/' ? 1 : 0.8)),
+    ...engineeringServices.flatMap(service => entries(`/services/${service.slug}`, 'monthly', 0.8)),
     ...careerRoles.flatMap(role => entries(`/careers/${role.id}`, 'monthly', 0.7)),
     ...insights.flatMap(article => entries(`/insights/${article.slug}`, 'monthly', 0.7)),
     ...getNewsList().flatMap(post => entries(`/news/${post.slug}`, 'yearly', 0.6)),
