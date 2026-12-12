@@ -12,7 +12,7 @@ export async function pageMetadata(title: string, description: string, path: str
     metadataBase: new URL(siteUrl),
     title: {absolute: `${title} | ${locale === 'en' ? 'EZeeTech' : 'EZeeTech 宜智科技'}`}, description,
     alternates: {canonical: url, languages: {'zh-Hant': localePath(path, 'zh'), en: localePath(path, 'en'), 'x-default': localePath(path, 'en')}},
-    openGraph: {title, description, url, type: 'website', siteName: t(brandName), locale: locale === 'en' ? 'en_US' : 'zh_TW', alternateLocale: locale === 'en' ? 'zh_TW' : 'en_US', images: [{url:'/opengraph-image',width:1200,height:630,alt:'EZeeTech — Advanced Engineering Technologies'}]},
-    twitter: {card:'summary_large_image',title,description,images:['/opengraph-image']}
+    openGraph: {title, description, url, type: 'website', siteName: t(brandName), locale: locale === 'en' ? 'en_US' : 'zh_TW', alternateLocale: locale === 'en' ? 'zh_TW' : 'en_US', images: [{url:'/social/ezeetech-preview-v2.png',width:1200,height:630,alt:'EZeeTech — Composite engineering & Composita OS'}]},
+    twitter: {card:'summary_large_image',title,description,images:['/social/ezeetech-preview-v2.png']}
   };
 }

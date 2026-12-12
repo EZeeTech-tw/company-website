@@ -12,7 +12,7 @@ import { pageMetadata } from "@/lib/metadata";
 import { defaultDescription, solutions } from "@/lib/site";
 import Image from 'next/image';
 import { insights, insightCopy } from '@/lib/insights';
-export async function generateMetadata({params}: {params: Promise<{locale:string}>}) { setRequestLocale((await params).locale); return pageMetadata("先進工程技術與創新研發", defaultDescription, "/"); }
+export async function generateMetadata({params}: {params: Promise<{locale:string}>}) { const {locale}=await params; setRequestLocale(locale); return pageMetadata(locale==="en"?"Composite Engineering & Composita OS":"複合材料工程與 Composita OS", defaultDescription, "/"); }
 export default async function HomePage({params}: {params: Promise<{locale:string}>}) {
  setRequestLocale((await params).locale);
  const t = await getText();
