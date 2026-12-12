@@ -33,12 +33,7 @@ export default async function ContactPage({ searchParams, params }: { searchPara
               <AnimateOnScroll animation="fade-up">
                 <div>
                   <h3 className="text-lg font-semibold text-slate-900 mb-3">{t("聯絡信箱")}</h3>
-                  <a
-                    href="mailto:info@ezeetech.tw"
-                    className="text-blue-600 hover:underline font-medium break-all"
-                  >
-                    info@ezeetech.tw
-                  </a>
+                  <span dangerouslySetInnerHTML={{__html:"<!--email_off-->info@ezeetech.tw<!--/email_off-->"}} /> <span>{t("桃園，台灣")}</span>
                 </div>
                 <div>
                   <h3 className="text-lg font-semibold text-slate-900 mb-2">{t("台北辦公室")}</h3>

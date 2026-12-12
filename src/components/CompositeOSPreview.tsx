@@ -83,6 +83,7 @@ export function CompositeOSPreview() {
     return ()=>{observer.disconnect();cancelAnimationFrame(frame);motion.removeEventListener("change",sync);document.removeEventListener("visibilitychange",sync);};
   },[t]);
   return <div className="agent-showcase agent-autoplay" ref={root}>
+    <p className="eyebrow">{t("示意介面｜開發中")}</p>
     <div className="agent-intro"><div><p className="eyebrow">COMPOSITA OS / AGENT PLATFORM</p><h3>{t("專注工程設計。")}<br/>{t("把複材分析流程交給")}<strong>Composita OS</strong></h3></div></div>
     <div className="auto-agent-layout">
       <div className="auto-feed" aria-hidden="true">

@@ -31,7 +31,7 @@ if(process.env.TEST_BASE_URL) {
     const response=await fetch(base+url,{headers:{Cookie:'site-language=zh'}});
     assert.equal(response.status,200,url);
     const html=await response.text();
-    assert.ok(html.includes(`lang="${prefix?'zh-Hant-TW':'en'}"`),`Wrong document locale: ${url}`);
+    assert.ok(html.includes(`lang="${prefix?'zh-Hant':'en'}"`),`Wrong document locale: ${url}`);
     const canonical=html.match(/<link rel="canonical" href="([^"]+)"/);
     assert.ok(canonical,`Missing canonical: ${url}`);
     assert.equal(new URL(canonical[1]).pathname,url,`Wrong canonical: ${url}`);

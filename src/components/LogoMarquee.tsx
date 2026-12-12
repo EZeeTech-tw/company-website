@@ -11,7 +11,8 @@ const logos = [
   { src: "/news/logo牆/mighty-net-transparent.png", alt: "Mighty Net", natural: [551,453], bounds: [0,0,551,453], visualWidth: 72 },
   { src: "/news/logo牆/4ac45dc8ea1cfe5be7abb4e55fcf9b5a.png", alt: "Foxconn", natural: [1750,402], bounds: [0,0,1750,402], visualWidth: 150 },
   { src: "/news/logo牆/NV_Inception_Program_Logo_NV_Inception_Logo_H_CMYK-1080x662-1-e1724183249153.webp", alt: "NVIDIA Inception Program", natural: [1080,458], bounds: [91,75,926,322], visualWidth: 140 },
-  { src: "/news/logo牆/channels4_profile-removebg-preview.png", alt: "Partner logo", natural: [500,500], bounds: [134,87,253,331], visualWidth: 45 },
+  // TODO(eason): Confirm the official name represented by this monogram.
+  { src: "/news/logo牆/channels4_profile-removebg-preview.png", alt: "Angular red and silver monogram", natural: [500,500], bounds: [134,87,253,331], visualWidth: 45 },
   { src: "/news/logo牆/images-removebg-preview.png", alt: "Tamsui River Ferry", natural: [637,276], bounds: [200,38,236,188], visualWidth: 70 },
   { src: "/news/logo牆/images-removebg-preview (1).png", alt: "StarFab", natural: [569,351], bounds: [76,81,413,190], visualWidth: 125 },
   { src: "/news/logo牆/images2-removebg-preview.png", alt: "Southern Taiwan Science Park", natural: [525,96], bounds: [0,0,525,96], visualWidth: 180 },

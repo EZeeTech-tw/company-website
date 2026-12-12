@@ -1,3 +1,4 @@
+import newsDates from "@/lib/news-content-dates.json";
 import { setRequestLocale } from "next-intl/server";
 import { getText } from "@/i18n/server";
 import { notFound } from "next/navigation";
@@ -51,7 +52,7 @@ export default async function NewsSlugPage({ params }: NewsSlugPageProps) {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
         "@context": "https://schema.org", "@type": "NewsArticle", headline: post.meta.title,
-        datePublished: post.meta.date, description: post.meta.excerpt,
+        datePublished: post.meta.date, dateModified: newsDates[post.slug as keyof typeof newsDates] || post.meta.date, description: post.meta.excerpt,
         mainEntityOfPage: `${siteUrl}${localePath(`/news/${slug}`,locale)}`,
         inLanguage: locale === 'en' ? 'en' : 'zh-Hant',
         author: { "@type": "Organization", name: "EZeeTech", url: siteUrl },
