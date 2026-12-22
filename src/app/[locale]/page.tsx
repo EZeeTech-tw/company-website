@@ -12,6 +12,7 @@ import { pageMetadata } from "@/lib/metadata";
 import { defaultDescription, solutions } from "@/lib/site";
 import Image from 'next/image';
 import { insights, insightCopy } from '@/lib/insights';
+export const dynamic = "error";
 export async function generateMetadata({params}: {params: Promise<{locale:string}>}) { const {locale}=await params; setRequestLocale(locale); const meta=await pageMetadata(locale==="en"?"Composite Engineering & Composita OS":"複合材料工程與 Composita OS", defaultDescription, "/"); const title=locale==="en"?"EZeeTech | Automotive Composite Solutions":"EZeeTech 宜智科技｜車用複材與輕量化結構解決方案"; const description=locale==="en"?"Composite structural design, finite element analysis (FEA) and prototyping for automotive and mobility applications.":"以複合材料結構設計、有限元素分析（FEA）與原型驗證，支援車用與移動載具的輕量化開發。"; return {...meta,openGraph:{...meta.openGraph,title,description},twitter:{...meta.twitter,title,description}}; }
 export default async function HomePage({params}: {params: Promise<{locale:string}>}) {
  setRequestLocale((await params).locale);

@@ -8,9 +8,18 @@ import { Container } from "@/components/Container";
 import { AnimateOnScroll } from "@/components/AnimateOnScroll";
 import { PageHero } from "@/components/PageHero";
 import { SectionHeader, CTASection } from "@/components/SiteSections";
+import {siteUrl} from "@/lib/site";
+import {localePath} from "@/lib/locale-path";
 import { pageMetadata } from "@/lib/metadata";
 
-export async function generateMetadata({params}: {params: Promise<{locale:string}>}) { setRequestLocale((await params).locale); return pageMetadata("Composita｜複合材料設計、FEA 分析與快速打樣", "Composita 提供複合材料結構設計、有限元素分析 FEA、可製造性設計 DFM 及快速打樣對接服務，協助無人機、機器人及硬體新創進行輕量化零件開發，並持續開發 Composita OS 數位化研發平台。", "/solutions/composita"); }
+export const dynamic = "error";
+export async function generateMetadata({params}: {params: Promise<{locale:string}>}) {
+  const {locale} = await params;
+  setRequestLocale(locale);
+  const en = locale === 'en';
+  const meta = await pageMetadata(en?'Composita | Carbon Fiber Manufacturing — No MOQ':'Composita｜碳纖維工程與製造，無最低訂購量',en?'One-stop carbon-fiber engineering and manufacturing in Taiwan: layup, FEA, DFM, prototyping and production. No minimum order.':'台灣一站式碳纖維工程與製造，涵蓋鋪層設計、FEA、DFM、打樣與量產，無最低訂購量。服務無人機、機器人及載具團隊。','/solutions/composita');
+  return {...meta,openGraph:{...meta.openGraph,images:[{url:'/social/ezeetech-automotive-brand-v5.png',width:1200,height:630,alt:en?'EZeeTech brand card with carbon fiber texture':'宜智科技碳纖維工程品牌圖'}]}};
+}
 
 export default async function ProductPage({params}: {params: Promise<{locale:string}>}) {
  setRequestLocale((await params).locale);
@@ -18,6 +27,7 @@ export default async function ProductPage({params}: {params: Promise<{locale:str
  const en = (await params).locale === "en";
   return (
     <>
+      <CompositaSchema en={en}/>
       <PageHero variant="hero-carbon" eyebrow="ADVANCED COMPOSITE ENGINEERING" title="Composita — From Concept to Composite." description={t("Composita 是 EZeeTech 旗下的先進複合材料工程產品線，結合結構設計、FEA、DFM 與快速打樣資源，協助無人機、機器人及硬體研發團隊開發可分析、可製造、可驗證的輕量化零件。")} breadcrumb={[{label:"Composita"}]}>
         <div className="button-row"><Link href="/contact?type=composita" className="btn btn-primary">{t("討論您的開發需求 ↗")}</Link><Link href="/services" className="btn btn-ghost">{t("了解服務內容")}</Link></div>
       </PageHero>
@@ -237,4 +247,14 @@ export default async function ProductPage({params}: {params: Promise<{locale:str
       <CTASection title="Let’s Build Your Next Composite." description={t("從零件設計、模擬到打樣驗證，一起討論適合您開發階段的工程方案。")} href="/contact?type=composita" label={t("洽詢 Composita 合作")} />
     </>
   );
+}
+
+function CompositaSchema({en}: {en:boolean}) {
+  const root = siteUrl + localePath('/',en?'en':'zh');
+  const url = siteUrl + localePath('/solutions/composita',en?'en':'zh');
+  const data = {'@context':'https://schema.org','@graph':[
+    {'@type':'Service',name:'Composita',url,serviceType:'Carbon fiber composite engineering and manufacturing',provider:{'@id':siteUrl+'/#organization'},areaServed:'Worldwide'},
+    {'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:en?'Home':'首頁',item:root},{'@type':'ListItem',position:2,name:'Composita',item:url}]},
+  ]};
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(data).replace(/</g,'\\u003c')}}/>;
 }

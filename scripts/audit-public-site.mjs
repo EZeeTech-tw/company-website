@@ -14,7 +14,7 @@ for(const prefix of ['','/zh'])for(const route of routes){
   const html=await response.text();
   assert.ok(!html.includes('NEXT_HTTP_ERROR_FALLBACK;404'),url);
   assert.ok(!/SSERS/i.test(html),`Retired product still present: ${url}`);
-  assert.ok(html.includes(`lang="${prefix?'zh-Hant-TW':'en'}"`),url);
+  assert.ok(html.includes(`lang="${prefix?'zh-Hant':'en'}"`),url);
   const content=html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g,'');
   if(route==='/news')for(const file of slugs){const {data}=matter(fs.readFileSync('content/news/'+file,'utf8'));if(!data.hidden)assert.ok(content.includes('/news/'+file.replace(/\.mdx$/,'')),`Missing public news card: ${url}/${file}`);}
   for(const [,href] of content.matchAll(/<a\b[^>]*href="([^"]+)"/g))if(href.startsWith('/')&&!href.startsWith('//'))links.add(href.replaceAll('&amp;','&').split('#')[0]);
