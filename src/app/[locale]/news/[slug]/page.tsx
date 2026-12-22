@@ -1,3 +1,4 @@
+import dates from '@/lib/seo-content-dates.json';
 import { setRequestLocale } from "next-intl/server";
 import { getText } from "@/i18n/server";
 import { notFound } from "next/navigation";
@@ -35,7 +36,7 @@ export async function generateMetadata({ params }: NewsSlugPageProps) {
   post.meta = localizeNews(post, await getLocale());
   const metadata = await pageMetadata(post.meta.title, post.meta.excerpt ?? post.meta.title, `/news/${slug}`);
   return { ...metadata, robots: post.meta.hidden ? { index: false, follow: true } : undefined,
-    openGraph: { ...metadata.openGraph, type: "article", publishedTime: post.meta.date } };
+    openGraph: { ...metadata.openGraph, type: "article", publishedTime: post.meta.date, modifiedTime: dates.news[slug as keyof typeof dates.news] || post.meta.date } };
 }
 
 export default async function NewsSlugPage({ params }: NewsSlugPageProps) {
@@ -51,7 +52,7 @@ export default async function NewsSlugPage({ params }: NewsSlugPageProps) {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
         "@context": "https://schema.org", "@type": "NewsArticle", headline: post.meta.title,
-        datePublished: post.meta.date, description: post.meta.excerpt,
+        datePublished: post.meta.date, dateModified: dates.news[slug as keyof typeof dates.news] || post.meta.date, description: post.meta.excerpt,
         mainEntityOfPage: `${siteUrl}${localePath(`/news/${slug}`,locale)}`,
         inLanguage: locale === 'en' ? 'en' : 'zh-Hant',
         author: { "@type": "Organization", name: "EZeeTech", url: siteUrl },

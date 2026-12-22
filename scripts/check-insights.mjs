@@ -15,11 +15,11 @@ if(base){
    assert.ok(index.includes(`${prefix}/insights/${a.slug}`));
    const route=prefix+'/insights/'+a.slug;const r=await fetch(base+route);assert.equal(r.status,200,route);const html=await r.text();
    assert.ok(!html.includes('NEXT_HTTP_ERROR_FALLBACK'));
-   assert.ok(html.includes(`lang="${prefix?'zh-Hant-TW':'en'}"`));
+   assert.ok(html.includes(`lang="${prefix?'zh-Hant':'en'}"`));
    const canonical=html.match(/rel="canonical" href="([^"]+)"/);assert.equal(new URL(canonical[1]).pathname,route);
    const copy=a[prefix?'zh':'en'];assert.ok(html.includes(copy.title));
    const schemas=[...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)].map(m=>JSON.parse(m[1]));
-   const post=schemas.flatMap(s=>s['@graph']??[s]).find(s=>s['@type']==='BlogPosting');assert.equal(post.headline,copy.title);assert.equal(post.datePublished,a.date);
+   const post=schemas.flatMap(s=>s['@graph']??[s]).find(s=>s['@type']==='Article');assert.equal(post.headline,copy.title);assert.equal(post.datePublished,a.date);
    const imagePath=`/insights/${a.slug}.png`;
    assert.equal(new URL(post.image).pathname,imagePath);
    assert.ok(html.includes(`property="og:image" content="https://www.ezeetech.tw${imagePath}"`));

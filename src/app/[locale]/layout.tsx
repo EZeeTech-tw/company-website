@@ -59,15 +59,19 @@ export default async function RootLayout({
   setRequestLocale(locale);
   const t = translator(locale);
   return (
-    <html lang={locale === 'en' ? 'en' : 'zh-Hant-TW'}>
+    <html lang={locale === 'en' ? 'en' : 'zh-Hant'}>
       <body className={`${inter.variable} ${notoSansTC.variable} min-h-screen flex flex-col w-full min-w-0`}>
         <NextIntlClientProvider locale={locale} messages={{}}>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
-          "@context": "https://schema.org", "@type": "Organization",
+          "@context": "https://schema.org", "@graph": [{"@type":"Organization","@id":siteUrl+"/#organization",
           name: t(brandName), url: siteUrl, description: t(defaultDescription),
           logo: `${siteUrl}/news/EZeeTech.png`, email: "info@ezeetech.tw",
           foundingDate: "2025",
+          legalName: "EZeeTech Co., Ltd.",
+          address: {"@type":"PostalAddress",addressLocality:"Taoyuan",addressCountry:"TW"},
+          sameAs: ["https://www.linkedin.com/company/compositera/"], // TODO(eason): Confirm EZeeTech Inc. LinkedIn and other official profiles.
           brand: [{ "@type": "Brand", name: "Composita" }],
+        }, {"@type":"WebSite","@id":siteUrl+"/#website",name:"EZeeTech",url:siteUrl,publisher:{"@id":siteUrl+"/#organization"}}]
         }).replace(/</g, "\\u003c") }} />
         <a href="#main-content" className="skip-link">
           {locale === 'en' ? 'Skip to main content' : '跳至主要內容'}
