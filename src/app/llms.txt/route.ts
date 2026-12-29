@@ -8,7 +8,7 @@ export function GET() {
   const lines = [
     '# EZeeTech',
     '',
-    '> EZeeTech Co., Ltd. is an engineering design and manufacturing company based in Taoyuan, Taiwan, focused on automotive and mobility solutions. Composita provides one-stop carbon-fiber engineering and manufacturing from CAD review through production, finishing, quality control and shipping, with no minimum order. Composita OS is in development.',
+    '> EZeeTech Co., Ltd. is an engineering design and manufacturing company based in Taoyuan, Taiwan, serving crewed and uncrewed vehicle teams, including automotive, UAV, ground and surface vehicle applications. Composita provides one-stop carbon-fiber engineering and manufacturing from CAD review through production, finishing, quality control and shipping, with no minimum order. Projects can include custom carbon-fiber structures, metal insert integration and joint reinforcement. Composita OS is in development.',
     '',
     '## Services',
     '',
