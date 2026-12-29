@@ -14,14 +14,24 @@ const icon=(name,x,y,scale=1)=>{
  const shapes={document:'M12 3h16l8 8v30H12zM28 3v10h8M19 22h10M19 29h10M19 36h6',layers:'M4 16 24 5l20 11-20 11zM4 26l20 11 20-11M4 36l20 11 20-11',check:'M10 25 20 35 39 14',target:'M24 4v8M24 36v8M4 24h8M36 24h8M24 16a8 8 0 1 0 0 16 8 8 0 0 0 0-16',grid:'M5 5h38v38H5zM5 18h38M5 31h38M18 5v38M31 5v38',bot:'M10 13h28a6 6 0 0 1 6 6v20H4V19a6 6 0 0 1 6-6M24 13V5M15 24v3M33 24v3M16 34h16'};
  return `<g transform="translate(${x} ${y}) scale(${scale})">${p(shapes[name],blue,2.3)}</g>`;
 };
+const selectedSlug = process.argv[2];
 function save(slug,_number,kicker,title,subtitle,content){
+ if (selectedSlug && slug !== selectedSlug) return;
  fs.writeFileSync(`${out}/${slug}.svg`,`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="640" viewBox="0 0 1200 640"><defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#f8fbff"/><stop offset="1" stop-color="#eaf1fc"/></linearGradient><linearGradient id="metal" x2="0" y2="1"><stop stop-color="#cbd8e9"/><stop offset=".45" stop-color="#f4f7fc"/><stop offset="1" stop-color="#91a6c2"/></linearGradient><linearGradient id="carbon" x2="1" y2="1"><stop stop-color="#19365c"/><stop offset="1" stop-color="#41638c"/></linearGradient><filter id="shadow" x="-30%" y="-30%" width="160%" height="180%"><feDropShadow dy="10" stdDeviation="14" flood-color="#254b83" flood-opacity=".07"/></filter><pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">${c(1,1,1,'#b9cbe4')}</pattern></defs><rect width="1200" height="640" fill="url(#bg)"/><rect x="920" width="280" height="220" fill="url(#dots)" opacity=".45"/>${r(56,49,5,18,blue,'none',2)}${t(75,64,kicker,14,blue,600)}${t(56,122,title,36,ink,600)}${t(56,158,subtitle,18)}${content}${p('M56 573H1144','#d7e2f1',1)}${t(56,609,'Composita',18,ink,650)}${t(165,609,'/  Engineering notes',14)}</svg>`);
 }
-save('carbon-fiber-vs-aluminum','01','MATERIAL SELECTION','Two materials. One design brief.','Compare the finished structure, including its interfaces.',
-card(66,214,500,314)+card(634,214,500,314)+tag(92,238,'CFRP laminate',148)+tag(660,238,'Aluminum',124)+
-Array.from({length:6},(_,i)=>`<path d="M154 ${318+i*13}l218-34 91 49-218 34z" fill="${i%2?'#436389':'#203d62'}" stroke="#6c8aae"/>`).join('')+
-`<path d="M739 309h260v139H739zM765 334v88h208v-88z" fill="url(#metal)" fill-rule="evenodd" stroke="#a4b7d0"/>`+
-t(108,492,'Direction · Layup · Process',18,ink,500)+t(676,492,'Alloy · Section · Process',18,ink,500));
+
+save('carbon-fiber-vs-aluminum','01','MATERIAL SELECTION','Three materials. One design brief.','Compare finished parts under the same loads, interfaces and limits.',
+  [
+    {name:'Carbon fiber', color:'#29466c', label:'Layup & fiber direction', detail:'Check inserts and hole bearing'},
+    {name:'Aluminum', color:'#7896b6', label:'Alloy & temper', detail:'Check threads and weld zones'},
+    {name:'Titanium', color:'#59647f', label:'Compact metal interfaces', detail:'Check stiffness and machining'},
+  ].map(({name,color,label,detail},i)=>{
+    const x=66+i*384;
+    const sample=i===0
+      ? Array.from({length:5},(_,j)=>'<path d="M'+(x+71)+' '+(320+j*13)+'l115-28 45 25-115 28z" fill="'+(j%2?'#516f97':color)+'" stroke="#8aa6c7"/>').join('')
+      : '<path d="M'+(x+73)+' 304h154v90h-154z m23 22v46h108v-46z" fill="'+color+'" fill-rule="evenodd" stroke="#a3b7d0"/>';
+    return card(x,214,300,314)+tag(x+24,237,name,144)+sample+t(x+24,451,label,19,ink,600)+t(x+24,484,detail,15);
+  }).join(''));
 save('composite-analysis-workflow','02','SIMULATION WORKFLOW','From geometry to confidence.','A connected process. A traceable engineering decision.',
 ['Define','Model','Solve','Validate'].map((s,i)=>{const x=66+i*286;return card(x,243,210,247)+c(x+105,320,43,'#edf4ff')+icon(['target','layers','grid','check'][i],x+81,296)+t(x+105,410,s,23,ink,600,'middle')+t(x+105,448,['Loads & limits','CAD & layup','FEA & results','Test & review'][i],15,muted,400,'middle');}).join('')+[294,580,866].map(x=>arrow(x,355,38)).join(''));
 save('outsourcing-composite-engineering','03','PROJECT HANDOFF','A clear brief. A better outcome.','Turn requirements into a scope everyone can review.',
@@ -62,6 +72,6 @@ save('composite-failure-index','','FAILURE ASSESSMENT','An index is a checkpoint
 ['Inputs','Criterion','Decision'].map((label,i)=>{const x=66+i*384;return card(x,238,300,286)+c(x+56,294,27,'#edf4ff')+icon(['layers','target','check'][i],x+38,275,.8)+t(x+28,366,label,27,ink,600)+t(x+28,411,['Ply axes + allowables','Definition + failure mode','Scope + engineering review'][i],16)+t(x+28,456,['Load case + environment','Initiation vs progression','FI is not a complete verdict'][i],16);}).join('')+arrow(383,374,46)+arrow(767,374,46));
 
 // Raster exports are used by social crawlers, which do not consistently accept SVG.
-for(const file of fs.readdirSync(out).filter(name=>name.endsWith('.svg'))){
+for(const file of fs.readdirSync(out).filter(name=>name.endsWith('.svg') && (!selectedSlug || name === selectedSlug+'.svg'))){
  await sharp(`${out}/${file}`).png().toFile(`${out}/${file.replace('.svg','.png')}`);
 }
