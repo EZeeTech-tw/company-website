@@ -1,10 +1,16 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import matter from 'gray-matter';
+import ts from 'typescript';
+const loadContent=async file=>{
+  const {outputText}=ts.transpileModule(fs.readFileSync(file,'utf8'),{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}});
+  return import('data:text/javascript;base64,'+Buffer.from(outputText).toString('base64'));
+};
+const [{insights},{engineeringServices}]=await Promise.all([loadContent('src/lib/insights.ts'),loadContent('src/lib/engineering-services.ts')]);
 const base=process.env.TEST_BASE_URL || 'http://127.0.0.1:3008';
 const slugs=fs.readdirSync('content/news').filter(f=>f.endsWith('.mdx'));
 const careerRoles=JSON.parse(fs.readFileSync('content/careers/roles.json','utf8'));
-const routes=['','/about','/solutions/composita','/technology','/news','/contact','/services','/careers',...careerRoles.map(role=>'/careers/'+role.id),...slugs.map(f=>'/news/'+f.replace(/\.mdx$/,''))];
+const routes=['','/about','/solutions/composita','/technology','/news','/contact','/services','/careers','/waitlist','/insights',...insights.map(a=>'/insights/'+a.slug),...engineeringServices.map(s=>'/services/'+s.slug),...careerRoles.map(role=>'/careers/'+role.id),...slugs.map(f=>'/news/'+f.replace(/\.mdx$/,''))];
 const links=new Set(),assets=new Set();
 let pages=0;
 for(const prefix of ['','/zh'])for(const route of routes){
